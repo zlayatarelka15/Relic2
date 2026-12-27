@@ -1,29 +1,24 @@
-name: Build plugin
+name: Build NymbusRelics
 
 on:
-  push:
   workflow_dispatch:
+  push:
+    branches: [ main ]
 
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v4
 
-      - uses: actions/setup-java@v6
+      - uses: actions/setup-java@v5
         with:
           distribution: temurin
           java-version: '21'
 
-      - name: Unzip and build
-        run: |
-          zip=$(ls *.zip | head -n1)
-          unzip -q "$zip" -d work
-          mvn -B -f work/pom.xml clean package
-          unzip -l work/target/*.jar | grep plugin.yml
+      - run: mvn -B clean package
 
-      - uses: actions/upload-artifact@v7
+      - uses: actions/upload-artifact@v4
         with:
-          name: plugin
-          path: work/target/*.jar
-          if-no-files-found: error
+          name: NymbusRelics
+          path: target/*.jar
