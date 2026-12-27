@@ -1,0 +1,12 @@
+name: NymbusRelics
+version: '1.0.0'
+main: me.nymbus.relics.RelicsPlugin
+api-version: '1.21'
+commands:
+  relic:
+    description: Сферы и талисманы
+    usage: /relic
+    permission: nymbusrelics.admin
+permissions:
+  nymbusrelics.admin:
+    default: op
